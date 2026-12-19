@@ -211,6 +211,26 @@ to = [
 ]
 relation = "depends_on"
 
+[trace.equivalence_of_generators_suffice_depends_on_generated]
+order = 28
+id = "equivalence_of_generators_suffice_depends_on_generated"
+from = "SE.OperationalIdentity.equivalence_of_generators_suffice"
+to = [
+  "SE.Persistence.Generated",
+  "SE.OperationalIdentity.Faithful",
+]
+relation = "depends_on"
+
+[trace.generators_suffice_iff_equivalence_depends_on_both_directions]
+order = 29
+id = "generators_suffice_iff_equivalence_depends_on_both_directions"
+from = "SE.OperationalIdentity.generators_suffice_iff_equivalence"
+to = [
+  "SE.OperationalIdentity.equivalence_of_generators_suffice",
+  "SE.OperationalIdentity.faithful_generated_iff_generators",
+]
+relation = "depends_on"
+
 # ============================================================
 # === COMPOSITION OVER EXAMINED SURFACES ===
 # ============================================================

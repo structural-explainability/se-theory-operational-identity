@@ -395,3 +395,25 @@ lean_kind = "theorem"
 source_module = "SE.OperationalIdentity.Verdict"
 status = "proved"
 description = "Unestablished assumptions never give a pass."
+
+[theorem.EquivalenceOfGeneratorsSuffice]
+order = 33
+id = "EquivalenceOfGeneratorsSuffice"
+cite_id = "OI.THM.EQUIVALENCE_OF_GENERATORS_SUFFICE"
+name = "Generator-level checking for every generated relation forces an equivalence"
+lean_symbol = "SE.OperationalIdentity.equivalence_of_generators_suffice"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Licensed"
+status = "proved"
+description = "If checking the generating pairs suffices for faithfulness to every generated relation, the treatment relation is an equivalence. The converse of faithful_generated_iff_generators."
+
+[theorem.GeneratorsSufficeIffEquivalence]
+order = 34
+id = "GeneratorsSufficeIffEquivalence"
+cite_id = "OI.THM.GENERATORS_SUFFICE_IFF_EQUIVALENCE"
+name = "Generator-level checking is universally sufficient exactly for equivalences"
+lean_symbol = "SE.OperationalIdentity.generators_suffice_iff_equivalence"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Licensed"
+status = "proved"
+description = "Checking the generating pairs suffices for faithfulness to every generated relation exactly when the treatment relation is an equivalence."

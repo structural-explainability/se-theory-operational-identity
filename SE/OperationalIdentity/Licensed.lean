@@ -39,6 +39,15 @@ That localization needs treatment to be transitive. It holds for the treatment
 relations of surfaces, which are kernels of signatures, and for any equivalence.
 It does not hold for an arbitrary relation.
 
+The equivalence hypothesis is also necessary: if checking the generating pairs
+suffices for faithfulness to every generated relation, the treatment relation is
+an equivalence (`equivalence_of_generators_suffice`). Taking the treatment
+relation itself as the generators gives the result. So generator-level checking
+is universally sufficient exactly for equivalences
+(`generators_suffice_iff_equivalence`). For a surface this is automatic; the
+characterization matters for treatment relations that do not come from a
+surface, such as a similarity threshold.
+
 What is new here is the step-level audit: a step the declaration licenses as a
 continuation, whose endpoints the implementation treats differently, is a finite
 object an operator can inspect.
@@ -64,6 +73,31 @@ theorem faithful_generated_iff_generators {P O : R → R → Prop} (hO : Equival
     exact h x y (Generated.rel hp)
   · intro h x y hg
     exact Generated.le_of_equivalence hO h hg
+
+-- RR.DEFINES: OI.THM.EQUIVALENCE_OF_GENERATORS_SUFFICE
+/--
+If checking the generating pairs suffices for faithfulness to every generated
+relation, the treatment relation is an equivalence. The converse of
+`faithful_generated_iff_generators`.
+-/
+theorem equivalence_of_generators_suffice {O : R → R → Prop}
+    (h : ∀ P : R → R → Prop, (∀ x y, P x y → O x y) → Faithful (Generated P) O) :
+    Equivalence O := by
+  have hO : Faithful (Generated O) O := h O fun _ _ hxy => hxy
+  exact ⟨fun x => hO x x (Generated.refl x),
+    fun hxy => hO _ _ (Generated.symm (Generated.rel hxy)),
+    fun hxy hyz => hO _ _ (Generated.trans (Generated.rel hxy) (Generated.rel hyz))⟩
+
+-- RR.DEFINES: OI.THM.GENERATORS_SUFFICE_IFF_EQUIVALENCE
+/--
+Checking the generating pairs suffices for faithfulness to every generated
+relation exactly when the treatment relation is an equivalence.
+-/
+theorem generators_suffice_iff_equivalence {O : R → R → Prop} :
+    (∀ P : R → R → Prop, (∀ x y, P x y → O x y) → Faithful (Generated P) O) ↔
+      Equivalence O :=
+  ⟨equivalence_of_generators_suffice,
+    fun hO _ hP => (faithful_generated_iff_generators hO).2 hP⟩
 
 -- RR.DEFINES: OI.THM.FAITHFUL_GENERATED_IFF_CONSISTENT
 /--

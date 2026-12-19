@@ -11,6 +11,25 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Added
+
+- `SE.OperationalIdentity.equivalence_of_generators_suffice`
+  (`OI.THM.EQUIVALENCE_OF_GENERATORS_SUFFICE`): if checking the generating
+  pairs suffices for faithfulness to every generated relation, the treatment
+  relation is an equivalence. The converse of
+  `faithful_generated_iff_generators`.
+- `SE.OperationalIdentity.generators_suffice_iff_equivalence`
+  (`OI.THM.GENERATORS_SUFFICE_IFF_EQUIVALENCE`): generator-level checking is
+  universally sufficient exactly for equivalences.
+- `SETest.OperationalIdentity.Tolerance`: a similarity threshold on three
+  records passes every licensed step while the generated relation fails.
+- **Alloy experiment 03, downstream applicability**
+  (`src/se_theory_operational_identity/models/alloy/`): which assumptions the
+  step-level audit needs, for arbitrary and surface treatment relations, with
+  the smallest failing carrier bracketed when treatment drops transitivity,
+  symmetry, or reflexivity. Checked by `se-formal-model-kit-java`.
+- `ci-formal-models.yml`: checks the Alloy scenarios on push and pull request.
+
 ---
 
 ## [0.1.0] - 2026-10-30
@@ -29,7 +48,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 - `SE.OperationalIdentity.Declared`: a declared identity relation as a supplied
   equivalence, with constructors from generating pairs, from a Persistence
-  licence, and from a Persistence classification.
+  license, and from a Persistence classification.
 - `SE.OperationalIdentity.Surface`: implementation surfaces (mechanism,
   identified uses, surface control), treatment signatures, the induced
   treatment equivalence, joint surfaces, and the record surface.
@@ -90,31 +109,38 @@ Follow these steps exactly when creating a new release.
 1.3. CHANGELOG.md: add section, move unreleased entries, update links
 1.4. pyproject.toml: update version (near top of the file)
 
-### Task 2. Set up and Validate
+### Task 2. Set Up and Validate
 
-```pwsh
-# set up or update Python environment
-# Run repository checks.
-.\sit.ps1
+Recommended on Windows. Keep tools updated and check Markdown (requires extra tooling).
 
-# Update GitHub Actions and pin all action references to immutable SHAs.
-uvx gha-tools autoupdate --pin=all --write .github/workflows
-
-# Audit the resulting GitHub configuration for security findings.
-# NO .github\workflows\deploy-zensical.yml
-# YES  .github\workflows\deploy-zensical-lean.yml
-uvx zizmor@latest .github/
-# Some suppressed are still okay
-
-# Validate.
-uvx cffconvert --validate
-uvx se-manifest-schema validate-manifest --strict
-
-# Format Markdown.
+```shell
+git update-git-for-windows
+uv self update
+uvx pup-clean@latest
+uvx pup-clean@latest --delete
 npx markdownlint-cli2 --fix
+```
 
-.\rel.ps1
-.\sit.ps1
+Required. Update GitHub Actions and
+pin all action references to specific vx.y.z SHAs.
+Then audit the resulting GitHub configuration
+for security findings.
+Informational/ignored and some suppressed are fine.
+
+```shell
+uvx gha-tools@latest autoupdate --pin=all -s specific --write .github/workflows
+uvx zizmor@latest .github/
+```
+
+Always last. Get situated for release.
+If Mac/linux, use `bash sit.sh`.
+
+```shell
+./rel.ps1
+./sit.ps1
+uvx cffconvert --validate
+uvx --with packaging validate-pyproject pyproject.toml
+uvx se-manifest-schema validate-manifest --strict
 ```
 
 Review all generated and modified files before committing.

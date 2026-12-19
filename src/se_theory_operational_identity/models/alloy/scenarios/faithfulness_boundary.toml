@@ -1,0 +1,94 @@
+schema = "se-alloy-scenario-1"
+id = "faithfulness-boundary"
+question = "Which assumptions does the step-level audit need: when does checking every licensed step establish faithfulness, and on what smallest carrier does it fail when treatment drops one property of an equivalence?"
+lean = [
+    "OI.DEF.FAITHFUL",
+    "OI.THM.FAITHFUL_GENERATED_IFF_GENERATORS",
+    "OI.THM.EXISTS_LICENSED_STEP_DIVERGENCE",
+    "OI.THM.EQUIVALENCE_OF_GENERATORS_SUFFICE",
+    "OI.THM.GENERATORS_SUFFICE_IFF_EQUIVALENCE",
+    "PS.TYPE.GENERATED",
+]
+model = "../faithfulness_boundary.als"
+limitations = "Experiment 03. Expected outcomes were predicted by hand before the first run. Results hold for the stated carrier sizes only; no-counterexample and no-instance are not proofs. Counterexamples for weakened treatment mark where the audit stops applying to arbitrary treatment relations, such as similarity thresholds; they do not challenge the Lean theorems, whose hypotheses include equivalence, and surface treatment is always an equivalence. The universal converse quantifies over every generating relation, which Alloy cannot express in a hypothesis; only the step used in its Lean proof (P = O) is checked here."
+
+[[command]]
+label = "GeneratorsSufficeEquiv_5"
+kind = "check"
+scope = "for 5 Rec, 1 Value"
+expected = "no-counterexample"
+note = "Equivalence treatment: passing every step gives faithfulness."
+
+[[command]]
+label = "GeneratorsSufficeTolerance_2"
+kind = "check"
+scope = "for exactly 2 Rec, 1 Value"
+expected = "no-counterexample"
+
+[[command]]
+label = "GeneratorsSufficeTolerance_3"
+kind = "check"
+scope = "for exactly 3 Rec, 1 Value"
+expected = "counterexample-found"
+note = "Without transitivity: smallest failing carrier is three records."
+
+[[command]]
+label = "GeneratorsSufficePreorder_1"
+kind = "check"
+scope = "for exactly 1 Rec, 1 Value"
+expected = "no-counterexample"
+
+[[command]]
+label = "GeneratorsSufficePreorder_2"
+kind = "check"
+scope = "for exactly 2 Rec, 1 Value"
+expected = "counterexample-found"
+note = "Without symmetry: a step a -> b passes, but the generated b ~ a is not treated the same."
+
+[[command]]
+label = "GeneratorsSufficeNoRefl_1"
+kind = "check"
+scope = "for exactly 1 Rec, 1 Value"
+expected = "counterexample-found"
+note = "Without reflexivity: no steps at all, yet the generated x ~ x is not treated the same."
+
+[[command]]
+label = "LocalizedUnderEquiv_5"
+kind = "check"
+scope = "for 5 Rec, 1 Value"
+expected = "no-counterexample"
+note = "An unfaithful equivalence treatment separates a single licensed step."
+
+[[command]]
+label = "StepsPassOverallFails_2"
+kind = "run"
+scope = "for exactly 2 Rec, 1 Value"
+expected = "no-instance"
+
+[[command]]
+label = "StepsPassOverallFails_3"
+kind = "run"
+scope = "for exactly 3 Rec, 1 Value"
+expected = "instance-found"
+note = "A similarity threshold: every step passes and the generated relation fails, with no single step to blame."
+
+[[command]]
+label = "SurfaceTreatmentIsEquiv_5"
+kind = "check"
+scope = "for 5 Rec, 5 Value"
+expected = "no-counterexample"
+note = "Surface treatment, the kernel of a mechanism, is always an equivalence."
+
+[[command]]
+label = "SurfaceStepsPassOverallFails_5"
+kind = "run"
+scope = "for 5 Rec, 5 Value"
+expected = "no-instance"
+note = "So for surfaces the step-level audit always applies."
+
+[[command]]
+label = "ClosedUnderGenerationImpliesEquiv_5"
+kind = "check"
+scope = "for 5 Rec, 1 Value"
+expected = "no-counterexample"
+note = "The step in the Lean proof of OI.THM.EQUIVALENCE_OF_GENERATORS_SUFFICE: take P = O."
