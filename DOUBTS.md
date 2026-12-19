@@ -1,8 +1,9 @@
 # Research Doubts and Open Questions
 
 This document records the current research assessment,
-known limitations, unresolved questions, and safeguards
-against overclaiming for this theory.
+known limitations, and unresolved questions for this theory.
+Standing rules against overclaiming are recorded in
+[DECISIONS.md](./DECISIONS.md).
 
 For the three research criteria, doubt classifications,
 status definitions, and procedures, see the
@@ -104,61 +105,10 @@ whether its assumptions are satisfied.
 These questions concern the connection
 between a formal theorem and the scientific claim made about it.
 A theorem may be correct while its informal interpretation is too strong.
-Some of these doubts are addressed by permanent documentation
-rules rather than additional proofs.
+Concerns addressed by permanent documentation rules
+rather than additional proofs are recorded as standing rules in
+[DECISIONS.md](./DECISIONS.md).
 
-### UC-001. (STANDING RULES) Relative Judgments
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might read a faithfulness verdict as absolute.
-
-#### Current Knowledge
-
-Judgments are relative to the supplied declaration, the examined domain, and the identified implementation behavior.
-
-#### Standing Rules
-
-1. State the declaration, domain, and implementation surface with every verdict.
-
-### UC-002. (STANDING RULES) Equal Behavior Is Not Referent Identity
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might infer referent identity from equal implementation behavior.
-
-#### Current Knowledge
-
-Inference of referent identity from equal implementation behavior is outside the theory's scope.
-
-#### Standing Rules
-
-1. Do not present equal treatment as establishing referent identity.
-
-### UC-003. (STANDING RULES) Indeterminate Verdicts
-
-#### Research criterion
-
-Scientific Adequacy
-
-#### Concern
-
-A reader might fold an indeterminate result into pass or fail.
-
-#### Current Knowledge
-
-`audit_eq_indeterminate_iff` characterizes the indeterminate outcome, which records insufficient evidence to decide.
-
-#### Standing Rules
-
-1. Do not report an indeterminate verdict as pass or fail.
+**None currently identified.**
 
 <!-- markdownlint-enable MD024 -->

@@ -11,6 +11,20 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+### Highlights
+
+- **Generator-level checking is exact for equivalences.** Checking each
+  licensed step suffices to establish faithfulness to the identity those steps
+  generate for every declaration exactly when the implementation's treatment
+  relation is an equivalence. The existing theorem gave sufficiency; the new
+  one gives necessity, so the condition cannot be weakened.
+- **Where the step audit stops applying.** A surface's treatment is always an
+  equivalence, so the audit always applies to surfaces. A treatment relation
+  that does not come from a surface, such as a similarity threshold, can pass
+  every step while failing overall, with no single step to blame. The Lean
+  example and Alloy experiment 03 make this boundary concrete; neither
+  challenges an existing theorem.
+
 ### Added
 
 - `SE.OperationalIdentity.equivalence_of_generators_suffice`
@@ -29,6 +43,17 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   the smallest failing carrier bracketed when treatment drops transitivity,
   symmetry, or reflexivity. Checked by `se-formal-model-kit-java`.
 - `ci-formal-models.yml`: checks the Alloy scenarios on push and pull request.
+- Traceability exports regenerated with se-theory-reference-kit 0.5.0, which
+  now carries the 29 recorded trace entries instead of an empty list.
+
+### Changed
+
+- Standing rules moved from `DOUBTS.md` (Register 3, entries marked
+  STANDING RULES) to a new `DECISIONS.md`, following the SE Research Doubts
+  Standard: doubts record open questions, decisions record standing rules.
+  Entries are renumbered `SR-001` onward; their text is unchanged, with
+  Concern, Current Knowledge, and Standing Rules headed Context, Basis, and
+  Rules. `DOUBTS.md` Register 3 now points to `DECISIONS.md`.
 
 ---
 
