@@ -13,6 +13,7 @@ public import SE.OperationalIdentity.Composition
 public import SE.OperationalIdentity.Position
 public import SE.OperationalIdentity.Finite
 public import SE.OperationalIdentity.Verdict
+public import SE.OperationalIdentity.Localization
 
 
 /-!

@@ -24,9 +24,36 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   every step while failing overall, with no single step to blame. The Lean
   example and Alloy experiment 03 make this boundary concrete; neither
   challenges an existing theorem.
+- **Knowing that an audit fails versus knowing where.** With some mechanism
+  values unobserved, the audit fails in every admissible completion exactly
+  when a diverging licensed step exists in each completion, but that step may
+  depend on the completion. For unrestricted completions, failure is
+  established exactly when some declared pair is observed with differing
+  values, and a particular step fails in every completion exactly when both its
+  endpoints are observed with differing values. Both characterizations need a
+  completion to exist; without one, every such statement holds vacuously.
 
 ### Added
 
+- `SE.OperationalIdentity.Localization`: `AuditFailsIn`, `StepDivergesIn`,
+  `CompletionRealizable`, `FailureEstablished`, `WitnessPerCompletion`,
+  `UniformWitness`, `FailureLocated`, `Completes`, `ObservedConflict`,
+  `StepChain`, and `Surface.ofValuation`, with
+  `failureEstablished_iff_witnessPerCompletion`,
+  `FailureLocated.witnessPerCompletion`, `failure_vacuous_of_not_realizable`,
+  the collapse results `failureLocated_of_unique_completion` and
+  `failureLocated_of_single_step`, the unrestricted-completion
+  characterizations `failureEstablished_completes_iff`,
+  `uniformWitness_completes_iff`, `failureLocated_completes_iff`, and
+  `failureEstablished_and_not_located_completes_iff`, location by an observed
+  path (`failureLocated_of_observed_path`), and witnesses
+  `exists_failureEstablished_not_located`,
+  `exists_uniformWitness_restricted_without_observed_conflict`,
+  `failure_vacuous_without_values`, and
+  `witnessPerCompletion_vacuous_not_located`. Existing definitions are unchanged.
+- `SETest.OperationalIdentity.Localization`: the Experiment 04 carrier, with the
+  diverging step depending on the completion and location after observing the
+  middle record.
 - `SE.OperationalIdentity.equivalence_of_generators_suffice`
   (`OI.THM.EQUIVALENCE_OF_GENERATORS_SUFFICE`): if checking the generating
   pairs suffices for faithfulness to every generated relation, the treatment

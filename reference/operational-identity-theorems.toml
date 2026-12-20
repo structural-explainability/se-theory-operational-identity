@@ -417,3 +417,271 @@ lean_kind = "theorem"
 source_module = "SE.OperationalIdentity.Licensed"
 status = "proved"
 description = "Checking the generating pairs suffices for faithfulness to every generated relation exactly when the treatment relation is an equivalence."
+
+# ============================================================
+# === LOCALIZATION UNDER PARTIAL OBSERVATION ===
+# ============================================================
+
+[theorem.ValuationSurfaceSameTreatmentIff]
+order = 35
+id = "ValuationSurfaceSameTreatmentIff"
+cite_id = "OI.THM.VALUATION_SURFACE_SAME_TREATMENT_IFF"
+name = "Valuation surface same treatment iff"
+lean_symbol = "SE.OperationalIdentity.Surface.ofValuation_sameTreatment_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "The surface of a valuation treats two records the same exactly when their values are equal."
+
+[theorem.AuditFailsInIff]
+order = 36
+id = "AuditFailsInIff"
+cite_id = "OI.THM.AUDIT_FAILS_IN_IFF"
+name = "Audit fails in iff"
+lean_symbol = "SE.OperationalIdentity.auditFailsIn_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "The audit fails under `c` exactly when some declared pair has differing values."
+
+[theorem.AuditFailsInIffExistsStep]
+order = 37
+id = "AuditFailsInIffExistsStep"
+cite_id = "OI.THM.AUDIT_FAILS_IN_IFF_EXISTS_STEP"
+name = "Audit fails in iff exists step"
+lean_symbol = "SE.OperationalIdentity.auditFailsIn_iff_exists_step"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "The audit fails under `c` exactly when some licensed step diverges under `c`."
+
+[theorem.FailureEstablishedIffWitnessPerCompletion]
+order = 38
+id = "FailureEstablishedIffWitnessPerCompletion"
+cite_id = "OI.THM.FAILURE_ESTABLISHED_IFF_WITNESS_PER_COMPLETION"
+name = "Failure established iff witness per completion"
+lean_symbol = "SE.OperationalIdentity.failureEstablished_iff_witnessPerCompletion"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "Failure in every completion is a diverging step in every completion, chosen per completion (`exists_licensed_step_divergence`, completion by completion)."
+
+[theorem.FailureLocatedWitnessPerCompletion]
+order = 39
+id = "FailureLocatedWitnessPerCompletion"
+cite_id = "OI.THM.FAILURE_LOCATED_WITNESS_PER_COMPLETION"
+name = "Failure located witness per completion"
+lean_symbol = "SE.OperationalIdentity.FailureLocated.witnessPerCompletion"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "A located failure gives a witness in every completion (`∃ ∀` implies `∀ ∃`)."
+
+[theorem.FailureLocatedFailureEstablished]
+order = 40
+id = "FailureLocatedFailureEstablished"
+cite_id = "OI.THM.FAILURE_LOCATED_FAILURE_ESTABLISHED"
+name = "Failure located failure established"
+lean_symbol = "SE.OperationalIdentity.FailureLocated.failureEstablished"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "A located failure is an established failure."
+
+[theorem.FailureVacuousOfNotRealizable]
+order = 41
+id = "FailureVacuousOfNotRealizable"
+cite_id = "OI.THM.FAILURE_VACUOUS_OF_NOT_REALIZABLE"
+name = "Failure vacuous of not realizable"
+lean_symbol = "SE.OperationalIdentity.failure_vacuous_of_not_realizable"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "With no admissible completion, failure is established and every licensed step is a uniform witness, vacuously."
+
+[theorem.FailureEstablishedAntiMono]
+order = 42
+id = "FailureEstablishedAntiMono"
+cite_id = "OI.THM.FAILURE_ESTABLISHED_ANTI_MONO"
+name = "Failure established anti mono"
+lean_symbol = "SE.OperationalIdentity.failureEstablished_anti_mono"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "Fewer admissible completions (for example, after further observation) keep an established failure."
+
+[theorem.FailureLocatedAntiMono]
+order = 43
+id = "FailureLocatedAntiMono"
+cite_id = "OI.THM.FAILURE_LOCATED_ANTI_MONO"
+name = "Failure located anti mono"
+lean_symbol = "SE.OperationalIdentity.failureLocated_anti_mono"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "Fewer admissible completions keep a located failure, with the same step."
+
+[theorem.FailureLocatedOfUniqueCompletion]
+order = 44
+id = "FailureLocatedOfUniqueCompletion"
+cite_id = "OI.THM.FAILURE_LOCATED_OF_UNIQUE_COMPLETION"
+name = "Failure located of unique completion"
+lean_symbol = "SE.OperationalIdentity.failureLocated_of_unique_completion"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "With exactly one admissible completion, a witness in every completion is a uniform witness."
+
+[theorem.FailureLocatedOfSingleStep]
+order = 45
+id = "FailureLocatedOfSingleStep"
+cite_id = "OI.THM.FAILURE_LOCATED_OF_SINGLE_STEP"
+name = "Failure located of single step"
+lean_symbol = "SE.OperationalIdentity.failureLocated_of_single_step"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "With one licensed step up to orientation, a witness in every completion is a uniform witness, provided some completion is admissible."
+
+[theorem.CompletesRealizable]
+order = 46
+id = "CompletesRealizable"
+cite_id = "OI.THM.COMPLETES_REALIZABLE"
+name = "Completes realizable"
+lean_symbol = "SE.OperationalIdentity.completes_realizable"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "When some value exists, every partial observation has a completion."
+
+[theorem.FailureEstablishedOfObservedConflict]
+order = 47
+id = "FailureEstablishedOfObservedConflict"
+cite_id = "OI.THM.FAILURE_ESTABLISHED_OF_OBSERVED_CONFLICT"
+name = "Failure established of observed conflict"
+lean_symbol = "SE.OperationalIdentity.failureEstablished_of_observedConflict"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "A declared pair observed with differing values fails the audit in every completion."
+
+[theorem.FailureEstablishedCompletesIff]
+order = 48
+id = "FailureEstablishedCompletesIff"
+cite_id = "OI.THM.FAILURE_ESTABLISHED_COMPLETES_IFF"
+name = "Failure established completes iff"
+lean_symbol = "SE.OperationalIdentity.failureEstablished_completes_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "R2.1: for unrestricted completions over a nonempty value set, failure is established exactly when some declared pair is observed with differing values."
+
+[theorem.UniformWitnessOfObservedConflict]
+order = 49
+id = "UniformWitnessOfObservedConflict"
+cite_id = "OI.THM.UNIFORM_WITNESS_OF_OBSERVED_CONFLICT"
+name = "Uniform witness of observed conflict"
+lean_symbol = "SE.OperationalIdentity.uniformWitness_of_observedConflict"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "A licensed step observed with differing values diverges in every completion."
+
+[theorem.UniformWitnessCompletesIff]
+order = 50
+id = "UniformWitnessCompletesIff"
+cite_id = "OI.THM.UNIFORM_WITNESS_COMPLETES_IFF"
+name = "Uniform witness completes iff"
+lean_symbol = "SE.OperationalIdentity.uniformWitness_completes_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "R2.2: when some completion exists, a licensed step diverges in every completion exactly when both its endpoints are observed with differing values."
+
+[theorem.FailureLocatedCompletesIff]
+order = 51
+id = "FailureLocatedCompletesIff"
+cite_id = "OI.THM.FAILURE_LOCATED_COMPLETES_IFF"
+name = "Failure located completes iff"
+lean_symbol = "SE.OperationalIdentity.failureLocated_completes_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "R2.2, located form: when some completion exists, failure is located exactly when some licensed step is observed with differing values."
+
+[theorem.FailureEstablishedAndNotLocatedCompletesIff]
+order = 52
+id = "FailureEstablishedAndNotLocatedCompletesIff"
+cite_id = "OI.THM.FAILURE_ESTABLISHED_AND_NOT_LOCATED_COMPLETES_IFF"
+name = "Failure established and not located completes iff"
+lean_symbol = "SE.OperationalIdentity.failureEstablished_and_not_located_completes_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "R2.3: over a nonempty value set, failure is established without being located exactly when some declared pair, but no licensed step, is observed with differing values."
+
+[theorem.ExistsObservedStepConflictOfPath]
+order = 53
+id = "ExistsObservedStepConflictOfPath"
+cite_id = "OI.THM.EXISTS_OBSERVED_STEP_CONFLICT_OF_PATH"
+name = "Exists observed step conflict of path"
+lean_symbol = "SE.OperationalIdentity.exists_observedStepConflict_of_path"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "If every record of a licensed path is observed and its endpoints are observed with differing values, some step of the path is observed with differing values."
+
+[theorem.FailureLocatedOfObservedPath]
+order = 54
+id = "FailureLocatedOfObservedPath"
+cite_id = "OI.THM.FAILURE_LOCATED_OF_OBSERVED_PATH"
+name = "Failure located of observed path"
+lean_symbol = "SE.OperationalIdentity.failureLocated_of_observed_path"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "R2.5: observing every record of a licensed path whose endpoints are observed with differing values locates the failure, for unrestricted completions."
+
+[theorem.ExistsFailureEstablishedNotLocated]
+order = 55
+id = "ExistsFailureEstablishedNotLocated"
+cite_id = "OI.THM.EXISTS_FAILURE_ESTABLISHED_NOT_LOCATED"
+name = "Exists failure established not located"
+lean_symbol = "SE.OperationalIdentity.exists_failureEstablished_not_located"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "R2.4: on the three-record path with differing observed endpoints and an unobserved middle, failure is established and not located."
+
+[theorem.ExistsUniformWitnessRestrictedWithoutObservedConflict]
+order = 56
+id = "ExistsUniformWitnessRestrictedWithoutObservedConflict"
+cite_id = "OI.THM.EXISTS_UNIFORM_WITNESS_RESTRICTED_WITHOUT_OBSERVED_CONFLICT"
+name = "Exists uniform witness restricted without observed conflict"
+lean_symbol = "SE.OperationalIdentity.exists_uniformWitness_restricted_without_observed_conflict"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "A restriction on unobserved values can make a step a uniform witness without both endpoints observed: R2.2 needs unrestricted completions."
+
+[theorem.FailureVacuousWithoutValues]
+order = 57
+id = "FailureVacuousWithoutValues"
+cite_id = "OI.THM.FAILURE_VACUOUS_WITHOUT_VALUES"
+name = "Failure vacuous without values"
+lean_symbol = "SE.OperationalIdentity.failure_vacuous_without_values"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "With no values there is no completion: failure is established and a self-loop step is a uniform witness, vacuously, although nothing is observed. R2.1 and R2.2 need a completion to exist."
+
+[theorem.WitnessPerCompletionVacuousNotLocated]
+order = 58
+id = "WitnessPerCompletionVacuousNotLocated"
+cite_id = "OI.THM.WITNESS_PER_COMPLETION_VACUOUS_NOT_LOCATED"
+name = "Witness per completion vacuous not located"
+lean_symbol = "SE.OperationalIdentity.witnessPerCompletion_vacuous_not_located"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Localization"
+status = "proved"
+description = "With no admissible completion and no licensed step, a witness exists in every completion, vacuously, while no failure is located: the collapse results need a realizable completion."

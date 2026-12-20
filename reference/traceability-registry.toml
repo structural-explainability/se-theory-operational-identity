@@ -357,3 +357,96 @@ to = [
   "SE.OperationalIdentity.DivergenceWitness",
 ]
 relation = "depends_on"
+
+# ============================================================
+# === LOCALIZATION UNDER PARTIAL OBSERVATION ===
+# ============================================================
+
+[trace.failure_established_depends_on_step_localization]
+order = 30
+id = "failure_established_depends_on_step_localization"
+from = "SE.OperationalIdentity.failureEstablished_iff_witnessPerCompletion"
+to = [
+  "SE.OperationalIdentity.FailureEstablished",
+  "SE.OperationalIdentity.WitnessPerCompletion",
+  "SE.OperationalIdentity.auditFailsIn_iff_exists_step",
+  "SE.OperationalIdentity.faithful_generated_iff_generators",
+]
+relation = "depends_on"
+
+[trace.located_failure_depends_on_uniform_witness]
+order = 31
+id = "located_failure_depends_on_uniform_witness"
+from = "SE.OperationalIdentity.FailureLocated.witnessPerCompletion"
+to = [
+  "SE.OperationalIdentity.FailureLocated",
+  "SE.OperationalIdentity.UniformWitness",
+  "SE.OperationalIdentity.WitnessPerCompletion",
+]
+relation = "depends_on"
+
+[trace.vacuous_failure_depends_on_realizability]
+order = 32
+id = "vacuous_failure_depends_on_realizability"
+from = "SE.OperationalIdentity.failure_vacuous_of_not_realizable"
+to = [
+  "SE.OperationalIdentity.CompletionRealizable",
+  "SE.OperationalIdentity.FailureEstablished",
+  "SE.OperationalIdentity.UniformWitness",
+]
+relation = "depends_on"
+
+[trace.established_completes_depends_on_observed_conflict]
+order = 33
+id = "established_completes_depends_on_observed_conflict"
+from = "SE.OperationalIdentity.failureEstablished_completes_iff"
+to = [
+  "SE.OperationalIdentity.FailureEstablished",
+  "SE.OperationalIdentity.Completes",
+  "SE.OperationalIdentity.ObservedConflict",
+  "SE.OperationalIdentity.auditFailsIn_iff",
+]
+relation = "depends_on"
+
+[trace.uniform_completes_depends_on_observed_conflict]
+order = 34
+id = "uniform_completes_depends_on_observed_conflict"
+from = "SE.OperationalIdentity.uniformWitness_completes_iff"
+to = [
+  "SE.OperationalIdentity.UniformWitness",
+  "SE.OperationalIdentity.Completes",
+  "SE.OperationalIdentity.ObservedConflict",
+  "SE.OperationalIdentity.CompletionRealizable",
+]
+relation = "depends_on"
+
+[trace.gap_depends_on_both_characterizations]
+order = 35
+id = "gap_depends_on_both_characterizations"
+from = "SE.OperationalIdentity.failureEstablished_and_not_located_completes_iff"
+to = [
+  "SE.OperationalIdentity.failureEstablished_completes_iff",
+  "SE.OperationalIdentity.failureLocated_completes_iff",
+  "SE.OperationalIdentity.completes_realizable",
+]
+relation = "depends_on"
+
+[trace.observed_path_depends_on_step_chain]
+order = 36
+id = "observed_path_depends_on_step_chain"
+from = "SE.OperationalIdentity.failureLocated_of_observed_path"
+to = [
+  "SE.OperationalIdentity.StepChain",
+  "SE.OperationalIdentity.exists_observedStepConflict_of_path",
+  "SE.OperationalIdentity.uniformWitness_of_observedConflict",
+]
+relation = "depends_on"
+
+[trace.three_path_depends_on_gap]
+order = 37
+id = "three_path_depends_on_gap"
+from = "SE.OperationalIdentity.exists_failureEstablished_not_located"
+to = [
+  "SE.OperationalIdentity.failureEstablished_and_not_located_completes_iff",
+]
+relation = "depends_on"

@@ -71,8 +71,18 @@ every task was observed as predicted.
 | r2 valued as r3 | r1 -> r2 diverges, r2 -> r3 does not |
 
 The localization theorem holds in every completion, but its witness differs between completions.
-So partial evidence can decide that the audit fails, and that a single licensed step is to blame,
+So partial evidence can decide that the audit fails, and that in each completion some licensed step diverges,
 without deciding which step.
+On this carrier exactly one step diverges in each completion; with more values or records,
+a completion can have several diverging steps.
+
+These observations are now stated and proved in Lean (`SE.OperationalIdentity.Localization`):
+`failureEstablished_iff_witnessPerCompletion` (a witness in each completion),
+`exists_failureEstablished_not_located` (this carrier, values `Bool`: established, not located),
+and, for unrestricted completions, `failureEstablished_completes_iff` and
+`uniformWitness_completes_iff` (located exactly when some step has both endpoints observed
+with differing values). The task values above were predicted before the Lean results existed;
+they are corroborated by them, not derived from them.
 
 **Prospective, a proposed record** (`planned_record`).
 Exactly one faithful realization exists: n takes the value A.
@@ -102,7 +112,12 @@ For review; nothing here changes a Lean definition.
    which the retrospective scenario exhibits.
    Whether audits need that distinction (for example to say what further observation
    would locate the failure) is a scientific question the theory does not address.
-2. **Uniform witnesses.** A statement that, when every completion is unfaithful,
-   some step diverges in every completion, is false on this carrier.
-   What would make a witness uniform (for example, observing every value on a path)
-   is not stated in the theory.
+   The judgments themselves are now distinguished in Lean (`FailureEstablished` versus
+   `FailureLocated`); `Verdict` is unchanged, and whether it should carry the distinction
+   remains open.
+2. **Uniform witnesses: defined and characterized.** `UniformWitness` and
+   `FailureLocated` state the `∃ step ∀ completion` form; for unrestricted completions
+   `uniformWitness_completes_iff` gives the exact observational condition, and
+   `failureLocated_of_observed_path` shows that observing every record of a licensed path
+   with differing observed endpoints locates the failure. Which sets of additional
+   observations guarantee location, and adaptive strategies, are left to the research plan (R4).
