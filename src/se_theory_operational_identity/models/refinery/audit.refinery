@@ -1,0 +1,45 @@
+% audit.refinery
+%
+% Shared Refinery module: a step-level faithfulness audit of one surface.
+% Imported by the problems in this folder (`import audit.`).
+%
+% Lean definitions (reference/):
+%   OI.DEF.FAITHFUL, OI.DEF.DIVERGENCE_WITNESS, OI.DEF.SAME_TREATMENT
+% Lean theorems:
+%   OI.THM.FAITHFUL_GENERATED_IFF_GENERATORS, OI.THM.EXISTS_LICENSED_STEP_DIVERGENCE,
+%   OI.THM.SAME_TREATMENT_EQUIVALENCE
+%
+% Interpretation:
+%   Record      a record in the audited domain.
+%   Value       a value of the surface's mechanism.
+%   step        a licensed step: the generating pairs P of the declared relation.
+%   declared    the declared relation D = Generated P (closure of step).
+%   val         the mechanism value of each record (a total function).
+%   treated     same treatment: equal mechanism values (the kernel of the signature).
+%   diverges    a divergence witness: declared but not treated alike.
+%   stepDiverges  a licensed step whose endpoints are treated differently.
+%
+% Lean source is authoritative. Generated identity is written here as the
+% reflexive, symmetric, transitive closure of step; it does not import the
+% Persistence models (as in the Alloy model).
+
+module audit.
+
+class Record.
+class Value.
+
+pred step(Record r, Record s).
+default !step(*, *).
+
+pred link(Record r, Record s) <-> step(r, s) ; step(s, r).
+pred declared(Record r, Record s) <-> r == s ; link+(r, s).
+
+pred val(Record r, Value v).
+default !val(*, *).
+pred valued(Record r) <-> val(r, _).
+error noValue(Record r) <-> !valued(r).
+error twoValues(Record r, Value v, Value w) <-> val(r, v), val(r, w), v != w.
+
+pred treated(Record r, Record s) <-> val(r, v), val(s, v).
+pred diverges(Record r, Record s) <-> declared(r, s), !treated(r, s).
+pred stepDiverges(Record r, Record s) <-> step(r, s), !treated(r, s).

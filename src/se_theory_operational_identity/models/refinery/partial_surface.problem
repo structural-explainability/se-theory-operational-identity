@@ -1,0 +1,26 @@
+% partial_surface.problem
+%
+% Retrospective: an audit of recorded steps when one mechanism value was
+% not observed.
+%
+% Licensed steps r1 -> r2 -> r3. The mechanism gives r1 the value A and r3
+% the value B; the value of r2 was not observed (A or B).
+% In every completion the declared relation identifies r1 and r3 while the
+% surface separates them, so the surface is unfaithful whatever r2's value.
+% Paired with planned_record.problem.
+
+problem partial_surface.
+import audit.
+
+Record(r1). Record(r2). Record(r3).
+Value(A). Value(B).
+!exists(Record::new).
+!exists(Value::new).
+
+step(r1, r2).
+step(r2, r3).
+
+val(r1, A).
+val(r3, B).
+?val(r2, A).
+?val(r2, B).

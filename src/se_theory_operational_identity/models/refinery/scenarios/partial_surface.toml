@@ -1,0 +1,69 @@
+schema = "se-refinery-scenario-1"
+id = "operational-identity-partial-surface-retrospective"
+question = "Retrospective: when one mechanism value is unobserved, can the audit's failure be decided while the failing licensed step is not?"
+lean = [
+  "OI.DEF.FAITHFUL",
+  "OI.DEF.DIVERGENCE_WITNESS",
+  "OI.THM.FAITHFUL_GENERATED_IFF_GENERATORS",
+  "OI.THM.EXISTS_LICENSED_STEP_DIVERGENCE",
+]
+problem = "../partial_surface.problem"
+limitations = "Closed carrier of three records and two values. Lean's audit is defined for a fully given treatment relation; here the treatment is read on each completion of the partial surface. Generation results are the generator's report for this carrier, not proofs."
+
+[[task]]
+label = "evidence"
+kind = "propagate"
+expected = "consistent"
+note = "Prediction: the end-to-end divergence r1~r3 is already decided by propagation; neither step's divergence is."
+
+[task.values]
+"declared(r1, r3)" = "true"
+"treated(r1, r3)" = "false"
+"diverges(r1, r3)" = "true"
+"stepDiverges(r1, r2)" = "unknown"
+"stepDiverges(r2, r3)" = "unknown"
+
+[[task]]
+label = "completion-exists"
+kind = "generate"
+requires = "evidence"
+expected = "success"
+
+[[task]]
+label = "faithful-completion"
+kind = "generate"
+requires = "completion-exists"
+statements = ["error divergence(Record r, Record s) <-> diverges(r, s)."]
+expected = "unsatisfiable"
+note = "No completion is faithful: the audit fails whatever r2's value."
+
+[[task]]
+label = "no-divergent-step"
+kind = "generate"
+requires = "completion-exists"
+statements = ["error stepDivergence(Record r, Record s) <-> stepDiverges(r, s)."]
+expected = "unsatisfiable"
+note = "OI.THM.EXISTS_LICENSED_STEP_DIVERGENCE in every completion: some licensed step diverges."
+
+[[task]]
+label = "r2-valued-as-r1"
+kind = "generate"
+requires = "completion-exists"
+statements = ["val(r2, A)."]
+expected = "success"
+
+[task.values]
+"stepDiverges(r1, r2)" = "false"
+"stepDiverges(r2, r3)" = "true"
+
+[[task]]
+label = "r2-valued-as-r3"
+kind = "generate"
+requires = "completion-exists"
+statements = ["val(r2, B)."]
+expected = "success"
+note = "With r2-valued-as-r1: each step diverges in some completion and not in another, so no particular step is the certain witness."
+
+[task.values]
+"stepDiverges(r1, r2)" = "true"
+"stepDiverges(r2, r3)" = "false"

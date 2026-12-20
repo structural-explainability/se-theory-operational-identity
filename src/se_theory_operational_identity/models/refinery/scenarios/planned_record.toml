@@ -1,0 +1,44 @@
+schema = "se-refinery-scenario-1"
+id = "operational-identity-planned-record-prospective"
+question = "Prospective: for a proposed record inserted between two records the surface treats alike, which mechanism values keep the surface faithful, and are they decided by the same judgments as the retrospective audit?"
+lean = [
+  "OI.DEF.FAITHFUL",
+  "OI.THM.FAITHFUL_GENERATED_IFF_GENERATORS",
+  "OI.THM.EXISTS_LICENSED_STEP_DIVERGENCE",
+]
+problem = "../planned_record.problem"
+limitations = "Closed carrier of three records and two values; the proposed record is assumed to exist. Generation results are the generator's report for this carrier, not proofs."
+
+[[task]]
+label = "proposal"
+kind = "propagate"
+expected = "consistent"
+
+[task.values]
+"declared(r1, r3)" = "true"
+"treated(r1, r3)" = "true"
+"stepDiverges(r1, n)" = "unknown"
+
+[[task]]
+label = "realizable"
+kind = "generate"
+requires = "proposal"
+expected = "success"
+
+[[task]]
+label = "faithful-realization"
+kind = "generate"
+requires = "realizable"
+statements = ["error divergence(Record r, Record s) <-> diverges(r, s)."]
+solutions = 5
+solution_count = 1
+expected = "success"
+note = "Exactly one faithful realization: n takes the value A."
+
+[[task]]
+label = "faithful-with-other-value"
+kind = "generate"
+requires = "realizable"
+statements = ["error divergence(Record r, Record s) <-> diverges(r, s).", "val(n, B)."]
+expected = "unsatisfiable"
+note = "With value B both new steps diverge (OI.THM.FAITHFUL_GENERATED_IFF_GENERATORS read prospectively)."

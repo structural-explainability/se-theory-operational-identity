@@ -42,7 +42,14 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   step-level audit needs, for arbitrary and surface treatment relations, with
   the smallest failing carrier bracketed when treatment drops transitivity,
   symmetry, or reflexivity. Checked by `se-formal-model-kit-java`.
-- `ci-formal-models.yml`: checks the Alloy scenarios on push and pull request.
+- **Refinery experiment 04, audits on partial and proposed surfaces**
+  (`src/se_theory_operational_identity/models/refinery/`): with one mechanism
+  value unobserved, the audit's failure is decided in every completion and
+  some licensed step always diverges, yet no particular step is the certain
+  witness. A proposed record between two records treated alike admits exactly
+  one faithful value. The same judgments decide both. Expected outcomes were
+  written before the first run; all observed as predicted. Needs
+  se-formal-model-kit-java 0.2.0 or later and Java 25 or later.
 - Traceability exports regenerated with se-theory-reference-kit 0.5.0, which
   now carries the 29 recorded trace entries instead of an empty list.
 

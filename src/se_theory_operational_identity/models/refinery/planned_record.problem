@@ -1,0 +1,23 @@
+% planned_record.problem
+%
+% Prospective: a proposed transformation adds a record n between r1 and r3
+% with licensed steps r1 -> n -> r3, and its mechanism value is still to be
+% assigned (A or B). The existing records both have the value A.
+% Question: which assignments keep the surface faithful?
+% Paired with partial_surface.problem.
+
+problem planned_record.
+import audit.
+
+Record(r1). Record(n). Record(r3).
+Value(A). Value(B).
+!exists(Record::new).
+!exists(Value::new).
+
+step(r1, n).
+step(n, r3).
+
+val(r1, A).
+val(r3, A).
+?val(n, A).
+?val(n, B).
