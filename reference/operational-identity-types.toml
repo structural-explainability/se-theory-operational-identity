@@ -18,7 +18,7 @@ name = "Declared"
 lean_symbol = "SE.OperationalIdentity.Declared"
 lean_kind = "structure"
 source_module = "SE.OperationalIdentity.Declared"
-description = "A declared identity relation over a carrier R, supplied as an input to the audit. rel r s means the declaration treats r and s as the same. equivalence is the proof that rel is an equivalence relation. How the declaration is derived is justified elsewhere: Declared.ofGenerators, Declared.ofLicence, and Declared.ofClassification build it with Persistence."
+description = "A declared identity relation over a carrier R, supplied as an input to the audit. rel r s means the declaration treats r and s as the same. equivalence is the proof that rel is an equivalence relation. How the declaration is derived is justified elsewhere: Declared.ofGenerators, Declared.ofLicense, and Declared.ofClassification build it with Persistence."
 
 [type.Surface]
 order = 2

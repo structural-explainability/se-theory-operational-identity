@@ -367,8 +367,3 @@ docs/assets/data/view-analytics.json
 docs/assets/data/guide-context.json
 # marimo WASM export; built at deploy time, not committed
 docs/app/
-
-# WHY: The se-formal-model-kit-java jar is downloaded at use time, never committed.
-se-formal-model-kit-java.jar
-# WHY: Structured run results are written by the kit and uploaded by CI, not committed.
-/results/

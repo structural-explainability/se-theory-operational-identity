@@ -134,15 +134,15 @@ theorem faithfulTo_ofClassification_iff_presentationSound {T : Type}
 
 -- RR.DEFINES: OI.THM.FAITHFUL_TO_OF_LICENCE_IFF_STEPS
 /--
-A surface is faithful to the identity a licence generates exactly when it treats
+A surface is faithful to the identity a license generates exactly when it treats
 the endpoints of every licensed step the same.
 -/
-theorem faithfulTo_ofLicence_iff_steps {T : Type} (L : Licence T R) (dyn : Dynamics T R)
+theorem faithfulTo_ofLicense_iff_steps {T : Type} (L : License T R) (dyn : Dynamics T R)
     (d : Surface R O) :
-    (Declared.ofLicence L dyn).FaithfulTo d ↔
+    (Declared.ofLicense L dyn).FaithfulTo d ↔
       ∀ t x y, dyn.step t x y → L.licensed t x y → d.SameTreatment x y := by
-  unfold Declared.FaithfulTo Declared.ofLicence
-  change Faithful (Generated (L.stepRel dyn)) d.SameTreatment ↔ _
+  unfold Declared.FaithfulTo Declared.ofLicense
+  change Faithful (Generated (L.licensedStep dyn)) d.SameTreatment ↔ _
   rw [faithful_generated_iff_generators d.sameTreatment_equivalence]
   constructor
   · intro h t x y hs hl
@@ -152,15 +152,15 @@ theorem faithfulTo_ofLicence_iff_steps {T : Type} (L : Licence T R) (dyn : Dynam
 
 -- RR.DEFINES: OI.THM.EXISTS_LICENSED_STEP_DIVERGENCE
 /--
-If a surface is not faithful to the identity a licence generates, one licensed
+If a surface is not faithful to the identity a license generates, one licensed
 step accounts for it: the declaration licenses the step as a continuation, the
 surface treats its endpoints differently, and the mechanism's values differ there.
 -/
-theorem exists_licensed_step_divergence {T : Type} (L : Licence T R) (dyn : Dynamics T R)
-    (d : Surface R O) (h : ¬ (Declared.ofLicence L dyn).FaithfulTo d) :
+theorem exists_licensed_step_divergence {T : Type} (L : License T R) (dyn : Dynamics T R)
+    (d : Surface R O) (h : ¬ (Declared.ofLicense L dyn).FaithfulTo d) :
     ∃ t x y, dyn.step t x y ∧ L.licensed t x y ∧ ¬ d.SameTreatment x y ∧
       d.mechanism x ≠ d.mechanism y := by
-  rw [faithfulTo_ofLicence_iff_steps] at h
+  rw [faithfulTo_ofLicense_iff_steps] at h
   refine Classical.byContradiction fun hno => h ?_
   intro t x y hs hl
   refine Classical.byContradiction fun hn => hno ⟨t, x, y, hs, hl, hn, ?_⟩

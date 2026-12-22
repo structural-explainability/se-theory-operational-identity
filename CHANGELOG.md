@@ -11,6 +11,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ## [Unreleased]
 
+---
+
+## [0.1.0] - 2026-12-22
+
 ### Highlights
 
 - **Generator-level checking is exact for equivalences.** Checking each
@@ -82,6 +86,14 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ### Changed
 
+- Depends on se-theory-persistence `v0.8.0` (was `v0.7.0`) and uses its renamed
+  `License`, `License.licensedStep`, and `Classification.toLicense`.
+- **American spelling in Lean names; citation IDs unchanged.** `Declared.ofLicence` → `Declared.ofLicense`,
+  `Declared.ofLicence_rel_eq` → `Declared.ofLicense_rel_eq`,
+  `Declared.ofClassification_rel_eq_ofLicence_rel` → `Declared.ofClassification_rel_eq_ofLicense_rel`,
+  `faithfulTo_ofLicence_iff_steps` → `faithfulTo_ofLicense_iff_steps`, and
+  `faithful_ofLicence_store_iff_steps` → `faithful_ofLicense_store_iff_steps`.
+  Citation IDs, `RR.DEFINES` annotations and registry `id`s keep the `LICENCE` / `Licence` spelling.
 - Standing rules moved from `DOUBTS.md` (Register 3, entries marked
   STANDING RULES) to a new `DECISIONS.md`, following the SE Research Doubts
   Standard: doubts record open questions, decisions record standing rules.
@@ -91,7 +103,7 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
-## [0.1.0] - 2026-10-30
+## Initial work - 2026-10-30 (tag not pushed)
 
 ### Updated
 

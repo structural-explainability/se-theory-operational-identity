@@ -76,16 +76,16 @@ theorem exists_witness_store_iff (D : R → R → Prop) (A : List (Surface R O))
 
 -- RR.DEFINES: OI.THM.FAITHFUL_STORE_OF_LICENCE_IFF_STEPS
 /--
-A store is faithful to the identity a licence generates exactly when every
+A store is faithful to the identity a license generates exactly when every
 examined surface treats the endpoints of every licensed step the same.
 -/
-theorem faithful_ofLicence_store_iff_steps {T : Type} (L : Licence T R)
+theorem faithful_ofLicense_store_iff_steps {T : Type} (L : License T R)
     (dyn : Dynamics T R) (A : List (Surface R O)) :
-    Faithful (Declared.ofLicence L dyn).rel (StoreTreatment A) ↔
+    Faithful (Declared.ofLicense L dyn).rel (StoreTreatment A) ↔
       ∀ d, d ∈ A → ∀ t x y, dyn.step t x y → L.licensed t x y → d.SameTreatment x y := by
   rw [faithful_store_iff]
-  exact ⟨fun h d hd => (faithfulTo_ofLicence_iff_steps L dyn d).1 (h d hd),
-    fun h d hd => (faithfulTo_ofLicence_iff_steps L dyn d).2 (h d hd)⟩
+  exact ⟨fun h d hd => (faithfulTo_ofLicense_iff_steps L dyn d).1 (h d hd),
+    fun h d hd => (faithfulTo_ofLicense_iff_steps L dyn d).2 (h d hd)⟩
 
 end
 

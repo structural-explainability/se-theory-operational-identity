@@ -14,7 +14,7 @@
       "required": true,
       "allowed": true,
       "revision": "v0.7.0",
-      "description": "Provides the generated identity relation, licences, classifications, and consistency used to state faithfulness over generated identity."
+      "description": "Provides the generated identity relation, licenses, classifications, and consistency used to state faithfulness over generated identity."
     },
     {
       "order": 2,

@@ -18,10 +18,10 @@
     {
       "order": 2,
       "id": "declared_of_licence_depends_on_licence",
-      "from": "SE.OperationalIdentity.Declared.ofLicence",
+      "from": "SE.OperationalIdentity.Declared.ofLicense",
       "to": [
-        "SE.Persistence.Licence",
-        "SE.Persistence.Licence.identityRel"
+        "SE.Persistence.License",
+        "SE.Persistence.License.identityRel"
       ],
       "relation": "depends_on"
     },
@@ -38,11 +38,11 @@
     {
       "order": 4,
       "id": "declared_classification_is_licence_derived",
-      "from": "SE.OperationalIdentity.Declared.ofClassification_rel_eq_ofLicence_rel",
+      "from": "SE.OperationalIdentity.Declared.ofClassification_rel_eq_ofLicense_rel",
       "to": [
-        "SE.OperationalIdentity.Declared.ofLicence",
+        "SE.OperationalIdentity.Declared.ofLicense",
         "SE.OperationalIdentity.Declared.ofClassification",
-        "SE.Persistence.Classification.toLicence_identityRel"
+        "SE.Persistence.Classification.toLicense_identityRel"
       ],
       "relation": "depends_on"
     },
@@ -155,11 +155,11 @@
     {
       "order": 15,
       "id": "faithful_to_licence_depends_on_step_relation",
-      "from": "SE.OperationalIdentity.faithfulTo_ofLicence_iff_steps",
+      "from": "SE.OperationalIdentity.faithfulTo_ofLicense_iff_steps",
       "to": [
-        "SE.Persistence.Licence.stepRel",
+        "SE.Persistence.License.licensedStep",
         "SE.OperationalIdentity.faithful_generated_iff_generators",
-        "SE.OperationalIdentity.Declared.ofLicence"
+        "SE.OperationalIdentity.Declared.ofLicense"
       ],
       "relation": "depends_on"
     },
@@ -168,7 +168,7 @@
       "id": "licensed_step_divergence_depends_on_step_characterization",
       "from": "SE.OperationalIdentity.exists_licensed_step_divergence",
       "to": [
-        "SE.OperationalIdentity.faithfulTo_ofLicence_iff_steps",
+        "SE.OperationalIdentity.faithfulTo_ofLicense_iff_steps",
         "SE.OperationalIdentity.Surface.mechanism_ne_of_not_sameTreatment"
       ],
       "relation": "depends_on"
@@ -207,10 +207,10 @@
     {
       "order": 20,
       "id": "faithful_licence_store_depends_on_step_characterization",
-      "from": "SE.OperationalIdentity.faithful_ofLicence_store_iff_steps",
+      "from": "SE.OperationalIdentity.faithful_ofLicense_store_iff_steps",
       "to": [
         "SE.OperationalIdentity.faithful_store_iff",
-        "SE.OperationalIdentity.faithfulTo_ofLicence_iff_steps"
+        "SE.OperationalIdentity.faithfulTo_ofLicense_iff_steps"
       ],
       "relation": "depends_on"
     },
