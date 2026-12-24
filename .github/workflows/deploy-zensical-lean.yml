@@ -168,7 +168,7 @@ jobs:
           packagesDir = "../.lake/packages"
 
           [[require]]
-          name = "se-theory-individuation"
+          name = "se-theory-operational-identity"
           path = "../"
 
           [[require]]
@@ -184,7 +184,7 @@ jobs:
         working-directory: docbuild
         run: |
           MATHLIB_NO_CACHE_ON_UPDATE=1 lake update doc-gen4
-          lake update se-theory-individuation
+          lake update se-theory-operational-identity
 
           # Build first so the .olean files exist.
           lake build SE.OperationalIdentity
