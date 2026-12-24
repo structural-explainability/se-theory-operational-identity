@@ -33,6 +33,7 @@ public_modules = [
     "SE.OperationalIdentity.Finite",
     "SE.OperationalIdentity.Licensed",
     "SE.OperationalIdentity.Localization",
+    "SE.OperationalIdentity.Matching",
     "SE.OperationalIdentity.Position",
     "SE.OperationalIdentity.Surface",
     "SE.OperationalIdentity.Verdict",

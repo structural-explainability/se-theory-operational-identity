@@ -450,3 +450,64 @@ to = [
   "SE.OperationalIdentity.failureEstablished_and_not_located_completes_iff",
 ]
 relation = "depends_on"
+
+[trace.compatible_identity_depends_on_failure_established]
+order = 38
+id = "compatible_identity_depends_on_failure_established"
+from = "SE.OperationalIdentity.compatibleIdentity_iff_admissible"
+to = [
+  "SE.OperationalIdentity.CompatibleIdentity",
+  "SE.OperationalIdentity.WithConflicts",
+  "SE.OperationalIdentity.failureEstablished_completes_iff",
+]
+relation = "depends_on"
+
+[trace.sameness_settled_depends_on_compatible]
+order = 39
+id = "sameness_settled_depends_on_compatible"
+from = "SE.OperationalIdentity.samenessSettled_iff"
+to = [
+  "SE.OperationalIdentity.SamenessSettled",
+  "SE.OperationalIdentity.compatibleIdentity_iff_admissible",
+]
+relation = "depends_on"
+
+[trace.distinctness_settled_depends_on_compatible]
+order = 40
+id = "distinctness_settled_depends_on_compatible"
+from = "SE.OperationalIdentity.distinctnessSettled_iff"
+to = [
+  "SE.OperationalIdentity.DistinctnessSettled",
+  "SE.OperationalIdentity.compatibleIdentity_iff_admissible",
+]
+relation = "depends_on"
+
+[trace.identity_open_depends_on_compatible]
+order = 41
+id = "identity_open_depends_on_compatible"
+from = "SE.OperationalIdentity.identityOpen_iff"
+to = [
+  "SE.OperationalIdentity.IdentityOpen",
+  "SE.OperationalIdentity.compatibleIdentity_iff_admissible",
+]
+relation = "depends_on"
+
+[trace.observation_open_depends_on_no_conflict]
+order = 42
+id = "observation_open_depends_on_no_conflict"
+from = "SE.OperationalIdentity.exists_observation_identityOpen"
+to = [
+  "SE.OperationalIdentity.identityOpen_iff_of_no_conflict",
+  "SE.OperationalIdentity.identityOpen_iff",
+]
+relation = "depends_on"
+
+[trace.evidence_inconsistent_depends_on_failure]
+order = 43
+id = "evidence_inconsistent_depends_on_failure"
+from = "SE.OperationalIdentity.failureEstablished_iff_evidenceInconsistent"
+to = [
+  "SE.OperationalIdentity.failureEstablished_completes_iff",
+  "SE.OperationalIdentity.evidenceInconsistent_iff",
+]
+relation = "depends_on"

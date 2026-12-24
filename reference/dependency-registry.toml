@@ -21,7 +21,7 @@ target_repo = "se-theory-persistence"
 dependency_kind = "lean-library"
 required = true
 allowed = true
-revision = "v0.7.0"
+revision = "v0.9.0"
 description = "Provides the generated identity relation, licenses, classifications, and consistency used to state faithfulness over generated identity."
 
 [dependency.reference_kit]

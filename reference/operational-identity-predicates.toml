@@ -255,3 +255,77 @@ lean_symbol = "SE.OperationalIdentity.StepChain"
 lean_kind = "def"
 source_module = "SE.OperationalIdentity.Localization"
 description = "`StepChain P x l`: consecutive licensed steps from `x` through the records of `l`."
+
+# ============================================================
+# === MATCHING RECORDS ===
+# ============================================================
+
+[predicate.WithConflicts]
+order = 23
+id = "WithConflicts"
+cite_id = "OI.DEF.WITH_CONFLICTS"
+name = "With conflicts"
+lean_symbol = "SE.OperationalIdentity.WithConflicts"
+lean_kind = "def"
+source_module = "SE.OperationalIdentity.Matching"
+description = "The distinct-commitments `D` together with the pairs observed with different values."
+
+[predicate.CompatibleIdentity]
+order = 24
+id = "CompatibleIdentity"
+cite_id = "OI.DEF.COMPATIBLE_IDENTITY"
+name = "Compatible identity"
+lean_symbol = "SE.OperationalIdentity.CompatibleIdentity"
+lean_kind = "def"
+source_module = "SE.OperationalIdentity.Matching"
+description = "`E` is compatible with the evidence: it is admissible for `(P, D)`, and some completion of the observed values gives equal values to records `E` identifies."
+
+[predicate.EvidenceInconsistent]
+order = 25
+id = "EvidenceInconsistent"
+cite_id = "OI.DEF.EVIDENCE_INCONSISTENT"
+name = "Evidence inconsistent"
+lean_symbol = "SE.OperationalIdentity.EvidenceInconsistent"
+lean_kind = "def"
+source_module = "SE.OperationalIdentity.Matching"
+description = "No identity relation is compatible with the evidence."
+
+[predicate.SamenessSettled]
+order = 26
+id = "SamenessSettled"
+cite_id = "OI.DEF.SAMENESS_SETTLED"
+name = "Sameness settled"
+lean_symbol = "SE.OperationalIdentity.SamenessSettled"
+lean_kind = "def"
+source_module = "SE.OperationalIdentity.Matching"
+description = "Some identity is compatible with the evidence, and every such identity identifies `x` and `y`."
+
+[predicate.DistinctnessSettled]
+order = 27
+id = "DistinctnessSettled"
+cite_id = "OI.DEF.DISTINCTNESS_SETTLED"
+name = "Distinctness settled"
+lean_symbol = "SE.OperationalIdentity.DistinctnessSettled"
+lean_kind = "def"
+source_module = "SE.OperationalIdentity.Matching"
+description = "Some identity is compatible with the evidence, and every such identity separates `x` and `y`."
+
+[predicate.IdentityOpen]
+order = 28
+id = "IdentityOpen"
+cite_id = "OI.DEF.IDENTITY_OPEN"
+name = "Identity open"
+lean_symbol = "SE.OperationalIdentity.IdentityOpen"
+lean_kind = "def"
+source_module = "SE.OperationalIdentity.Matching"
+description = "Some identity compatible with the evidence identifies `x` and `y`, and some separates them."
+
+[predicate.AlternatingObs]
+order = 29
+id = "AlternatingObs"
+cite_id = "OI.DEF.ALTERNATING_OBS"
+name = "Alternating observations"
+lean_symbol = "SE.OperationalIdentity.alternatingObs"
+lean_kind = "def"
+source_module = "SE.OperationalIdentity.Matching"
+description = "Three records observed with values `false`, `true`, `false`."

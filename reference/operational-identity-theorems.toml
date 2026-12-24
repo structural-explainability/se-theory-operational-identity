@@ -685,3 +685,161 @@ lean_kind = "theorem"
 source_module = "SE.OperationalIdentity.Localization"
 status = "proved"
 description = "With no admissible completion and no licensed step, a witness exists in every completion, vacuously, while no failure is located: the collapse results need a realizable completion."
+
+# ============================================================
+# === MATCHING RECORDS ===
+# ============================================================
+
+[theorem.CompatibleIdentityIffAdmissible]
+order = 59
+id = "CompatibleIdentityIffAdmissible"
+cite_id = "OI.THM.COMPATIBLE_IDENTITY_IFF_ADMISSIBLE"
+name = "Compatible identities are the admissible ones"
+lean_symbol = "SE.OperationalIdentity.compatibleIdentity_iff_admissible"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "R4.6a: the identities compatible with the evidence are exactly those admissible once the observed differences are added as distinct-commitments. Observed matches add nothing. The completion for a given identity comes from the characterization of established audit failure (`failureEstablished_completes_iff`), applied to that identity."
+
+[theorem.EvidenceInconsistentIff]
+order = 60
+id = "EvidenceInconsistentIff"
+cite_id = "OI.THM.EVIDENCE_INCONSISTENT_IFF"
+name = "Evidence inconsistent iff commitments and conflicts are"
+lean_symbol = "SE.OperationalIdentity.evidenceInconsistent_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "The evidence is inconsistent exactly when the commitments and observed differences are."
+
+[theorem.SamenessSettledIff]
+order = 61
+id = "SamenessSettledIff"
+cite_id = "OI.THM.SAMENESS_SETTLED_IFF"
+name = "Sameness settled iff consistent and required"
+lean_symbol = "SE.OperationalIdentity.samenessSettled_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "R4.6c: sameness is settled exactly when the evidence is consistent and the same-commitments already require it. The observations appear only through consistency."
+
+[theorem.DistinctnessSettledIff]
+order = 62
+id = "DistinctnessSettledIff"
+cite_id = "OI.THM.DISTINCTNESS_SETTLED_IFF"
+name = "Distinctness settled iff consistent and forbidden"
+lean_symbol = "SE.OperationalIdentity.distinctnessSettled_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "Distinctness is settled exactly when the evidence is consistent and the pair is forbidden by the commitments together with the observed differences."
+
+[theorem.IdentityOpenIff]
+order = 63
+id = "IdentityOpenIff"
+cite_id = "OI.THM.IDENTITY_OPEN_IFF"
+name = "Identity open iff undetermined"
+lean_symbol = "SE.OperationalIdentity.identityOpen_iff"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "The claim is open exactly when the pair is undetermined by the commitments together with the observed differences. An undetermined pair already implies consistency, so no further hypothesis is needed."
+
+[theorem.SamenessDistinctnessOpenOrInconsistent]
+order = 64
+id = "SamenessDistinctnessOpenOrInconsistent"
+cite_id = "OI.THM.SAMENESS_DISTINCTNESS_OPEN_OR_INCONSISTENT"
+name = "Some judgment applies"
+lean_symbol = "SE.OperationalIdentity.sameness_distinctness_open_or_inconsistent"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "R4.6b: at least one of the four judgments applies to every claim and every body of evidence."
+
+[theorem.EvidenceJudgmentsExclusive]
+order = 65
+id = "EvidenceJudgmentsExclusive"
+cite_id = "OI.THM.EVIDENCE_JUDGMENTS_EXCLUSIVE"
+name = "At most one judgment applies"
+lean_symbol = "SE.OperationalIdentity.evidence_judgments_exclusive"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "R4.6b: at most one of the four judgments applies."
+
+[theorem.NotSamenessSettledOfNotRequired]
+order = 66
+id = "NotSamenessSettledOfNotRequired"
+cite_id = "OI.THM.NOT_SAMENESS_SETTLED_OF_NOT_REQUIRED"
+name = "Observation alone does not settle sameness"
+lean_symbol = "SE.OperationalIdentity.not_samenessSettled_of_not_required"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "If the commitments do not require two records to be the same, no observation of values settles that they are, however many records are observed and however well they match."
+
+[theorem.DistinctnessSettledOfObservedConflict]
+order = 67
+id = "DistinctnessSettledOfObservedConflict"
+cite_id = "OI.THM.DISTINCTNESS_SETTLED_OF_OBSERVED_CONFLICT"
+name = "An observed difference settles distinctness"
+lean_symbol = "SE.OperationalIdentity.distinctnessSettled_of_observedConflict"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "An observed difference settles distinctness when the evidence is consistent."
+
+[theorem.IdentityOpenIffOfNoConflict]
+order = 68
+id = "IdentityOpenIffOfNoConflict"
+cite_id = "OI.THM.IDENTITY_OPEN_IFF_OF_NO_CONFLICT"
+name = "Matching observations leave a claim as it was"
+lean_symbol = "SE.OperationalIdentity.identityOpen_iff_of_no_conflict"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "When every pair of observed values matches, the claim is open exactly when it was undetermined before anything was observed."
+
+[theorem.ExistsObservationIdentityOpen]
+order = 69
+id = "ExistsObservationIdentityOpen"
+cite_id = "OI.THM.EXISTS_OBSERVATION_IDENTITY_OPEN"
+name = "No choice of records guarantees an answer"
+lean_symbol = "SE.OperationalIdentity.exists_observation_identityOpen"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "R4.6d: for an undetermined claim, every choice `A` of records to observe has a possible outcome that leaves the claim open: all of them match. With `A` the set of all records, observing every record does not guarantee an answer."
+
+[theorem.SameOfMatchOfMatchingImpliesIdentity]
+order = 70
+id = "SameOfMatchOfMatchingImpliesIdentity"
+cite_id = "OI.THM.SAME_OF_MATCH_OF_MATCHING_IMPLIES_IDENTITY"
+name = "A match gives sameness when matching implies identity"
+lean_symbol = "SE.OperationalIdentity.same_of_match_of_matching_implies_identity"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "R4.6e: if matching is assumed to imply identity, two records observed with the same value are identical in every compatible identity whose completion satisfies that assumption. The assumption, not the match alone, carries the conclusion."
+
+[theorem.ExistsMismatchesForceSame]
+order = 71
+id = "ExistsMismatchesForceSame"
+cite_id = "OI.THM.EXISTS_MISMATCHES_FORCE_SAME"
+name = "Mismatches can force sameness under a class limit"
+lean_symbol = "SE.OperationalIdentity.exists_mismatches_force_same"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "R4.6e: with at most two individuals, observed differences force sameness. Record 1 differs from records 0 and 2, so 0 and 2 are the same individual. Without the limit, the same evidence leaves the claim open although 0 and 2 match."
+
+[theorem.FailureEstablishedIffEvidenceInconsistent]
+order = 72
+id = "FailureEstablishedIffEvidenceInconsistent"
+cite_id = "OI.THM.FAILURE_ESTABLISHED_IFF_EVIDENCE_INCONSISTENT"
+name = "Audit failure established iff no compatible identity"
+lean_symbol = "SE.OperationalIdentity.failureEstablished_iff_evidenceInconsistent"
+lean_kind = "theorem"
+source_module = "SE.OperationalIdentity.Matching"
+status = "proved"
+description = "R4.6f: the audit of the identity generated by `P` fails in every completion exactly when no identity containing `P` is compatible with the observed values."

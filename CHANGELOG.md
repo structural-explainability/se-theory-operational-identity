@@ -13,6 +13,30 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 
 ---
 
+## [0.2.0] - 2026-12-24
+
+### Added
+
+- **When can matching records establish sameness?** (`SE.OperationalIdentity.Matching`): four judgments on a claim that
+  two records are the same individual, `SamenessSettled`, `DistinctnessSettled`, `IdentityOpen`, and
+  `EvidenceInconsistent`, exactly one of which applies. Assuming that identity implies matching, that unobserved values
+  are unrestricted, and that some value exists, an observed difference can settle distinctness
+  (`distinctnessSettled_iff`), while sameness is settled only when the commitments already required it
+  (`samenessSettled_iff`). Observing every record does not guarantee an answer (`exists_observation_identityOpen`).
+  Further assumptions can license sameness: that matching implies identity
+  (`same_of_match_of_matching_implies_identity`), or a limit on the number of individuals
+  (`exists_mismatches_force_same`).
+- An audit failure is established exactly when no identity is compatible with the observed values
+  (`failureEstablished_iff_evidenceInconsistent`). Existing definitions are unchanged.
+- Examples in `SETest.OperationalIdentity.Matching`.
+
+### Changed
+
+- Depends on se-theory-persistence `v0.9.0` (was `v0.8.0`).
+- Updated the shared Lean workflows, `rel.ps1`, and Markdown lint settings.
+
+---
+
 ## [0.1.0] - 2026-12-22
 
 ### Highlights
@@ -244,5 +268,6 @@ git push origin :refs/tags/vX.Y.Z
 
 ## Links
 
-[Unreleased]: https://github.com/structural-explainability/se-theory-operational-identity/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/structural-explainability/se-theory-operational-identity/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/structural-explainability/se-theory-operational-identity/releases/tag/v0.2.0
 [0.1.0]: https://github.com/structural-explainability/se-theory-operational-identity/releases/tag/v0.1.0

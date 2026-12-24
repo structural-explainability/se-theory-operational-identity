@@ -13,7 +13,7 @@
 # ============================================================
 
 name = "se-theory-operational-identity"
-version = "0.1.0" # CUSTOM: Sets the current release version
+version = "0.2.0" # CUSTOM: Sets the current release version
 license = "Apache-2.0"
 
 # ============================================================
@@ -31,7 +31,7 @@ testDriver = "SETest"
 [[require]]
 name = "se-theory-persistence"
 git = "https://github.com/structural-explainability/se-theory-persistence"
-rev = "v0.8.0"
+rev = "v0.9.0"
 
 # ============================================================
 # === PUBLIC LIBRARY ===
