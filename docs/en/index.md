@@ -10,6 +10,7 @@ implementation mechanisms.
 Lean source files under `SE/` are authoritative for formal definitions,
 predicates, assumptions, theorems, and proof obligations.
 
+- [Leanguish Readings](https://structural-explainability.github.io/se-theory-operational-identity/leanguish/)
 - [GitHub Repository](https://github.com/structural-explainability/se-theory-operational-identity)
 - [Paper: Operational Identity (arXiv:2607.20729)](https://arxiv.org/abs/2607.20729)
 - [Finite-Core Verification](https://github.com/structural-explainability/se-verification-operational-identity)
