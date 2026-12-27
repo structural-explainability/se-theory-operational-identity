@@ -18,6 +18,10 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
 - Introduction and recommended starting points for the Leanguish pages,
   in `reference/leanguish.toml`.
 
+### Changed
+
+- Uses Persistence v0.10.0. The dependency registry lists this version.
+
 ---
 
 ## [0.2.0] - 2026-12-24
