@@ -1,0 +1,51 @@
+# ============================================================
+# reference/leanguish.toml
+# ============================================================
+# Introduction and starting points for the Leanguish pages.
+#
+# WHY: Say what motivates this repository and which names to read first.
+# REQ: Names MUST be full Lean names that the reference tables list.
+# OBS: Descriptions, readings, and dependencies come from their own sources.
+#      Do not repeat them here.
+# OBS: This file is optional, and so is each entry.
+
+schema = "se-leanguish"
+schema_version = "0.1.0"
+
+# === Introduction ===
+
+[overview]
+# Plain text. A blank line starts a new paragraph.
+introduction = """
+Information systems may declare criteria for identifying entities while
+implementing operations that apply different criteria in practice. An asset
+management system may specify that equipment retains its identity when
+relocated, yet its implementation may create a new asset record whenever the
+location changes.
+
+Operational Identity theory provides formal methods for comparing declared
+identity criteria with the treatment of entities induced by implementation
+mechanisms. It characterizes agreement, divergence, and the limitations of
+conclusions drawn from incomplete implementation evidence.
+"""
+
+# === Reading Order ===
+
+[reading]
+# A few names to read first, in order.
+start = [
+    "SE.OperationalIdentity.Declared",
+    "SE.OperationalIdentity.Surface",
+    "SE.OperationalIdentity.Surface.SameTreatment",
+    "SE.OperationalIdentity.Faithful",
+    "SE.OperationalIdentity.DivergenceWitness",
+    "SE.OperationalIdentity.faithful_iff_not_exists_witness",
+]
+
+# Other names that deserve emphasis.
+highlight = [
+    "SE.OperationalIdentity.audit",
+    "SE.OperationalIdentity.audit_ne_pass_of_not_warranted",
+    "SE.OperationalIdentity.generators_suffice_iff_equivalence",
+    "SE.OperationalIdentity.samenessSettled_iff",
+]
