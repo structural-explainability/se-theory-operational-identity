@@ -1,7 +1,7 @@
 # ============================================================
 # .github/workflows/deploy-zensical-lean.yml (CUSTOM LEAN+ALL-PY-REPOS)
 # ============================================================
-# Updated: 2026-12-26
+# Updated: 2026-12-29
 #
 # WHY: Build and deploy documentation to GitHub Pages on pushes to main.
 # REQ: Repo Settings -> Pages -> Build and deployment -> Source:
@@ -10,6 +10,8 @@
 # REQ: Repository MUST contain .python-version.
 # WHY: The repository declares the Python version used locally and by CI.
 # REQ: Deployment MUST use the committed uv.lock without updating it.
+# OBS: This workflow uses no caches, on purpose. The reasons are at each setting.
+#      Read them before turning a cache on to save time.
 
 # Name shown in the repo Actions tab.
 name: Docs Deploy (Zensical and Lean)
@@ -71,12 +73,12 @@ jobs:
         # WHY: Sets Pages metadata used by upload-pages-artifact and deploy-pages.
         # OBS: Must run before the build step so base URL is available if needed.
 
-      - name: A3) Install uv (with caching)
+      - name: A3) Install uv (without a cache)
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          enable-cache: true
-          cache-dependency-glob: "uv.lock"
-          # WHY: Invalidate dependency cache when the committed lockfile changes.
+          enable-cache: false
+          # WHY: Docs deploys use no caches. Old cached files have broken builds before,
+          #      and a slower build is better than publishing out-of-date pages.
 
       - name: A4) Install project Python
         run: uv python install
@@ -107,6 +109,9 @@ jobs:
           build: false
           test: false
           lint: false
+          use-github-cache: false
+          # WHY: A restored build keeps compiled files for renamed or deleted modules,
+          #      so the site could publish pages for things that no longer exist.
         # WHY: Install the repository's declared Lean toolchain for API docs.
         # OBS: Build, test, and lint are handled by the Lean CI workflow.
 
