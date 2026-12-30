@@ -17,6 +17,8 @@ and this project adheres to **[Semantic Versioning](https://semver.org/spec/v2.0
   repository. It uses no caches, so that old files are never published.
 - The release procedure links to the one that every theory shares. Releases no
   longer wait for the docs deployment.
+- The README's DOI badge is commented out until this theory has its own DOI.
+  It showed the DOI of Neutral Substrate.
 
 ---
 
